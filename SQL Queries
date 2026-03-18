@@ -1,0 +1,454 @@
+create database ECommerce;
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    email VARCHAR(100),
+    city VARCHAR(50)
+);
+
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2)
+);
+
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    FOREIGN KEY (customer_id) REFERENCES Customers(customer_id)
+);
+
+CREATE TABLE Order_Items (
+    order_item_id INT PRIMARY KEY,
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    FOREIGN KEY (order_id) REFERENCES Orders(order_id),
+    FOREIGN KEY (product_id) REFERENCES Products(product_id)
+);
+
+INSERT INTO Customers VALUES
+(1,'Amit Sharma','amit@gmail.com','Delhi'),
+(2,'Rahul Verma','rahul@gmail.com','Mumbai'),
+(3,'Priya Singh','priya@gmail.com','Bangalore'),
+(4,'Ankit Gupta','ankit@gmail.com','Pune'),
+(5,'Neha Patel','neha@gmail.com','Ahmedabad'),
+(6,'Rohit Kumar','rohit@gmail.com','Delhi'),
+(7,'Pooja Mehta','pooja@gmail.com','Jaipur'),
+(8,'Vikas Jain','vikas@gmail.com','Indore'),
+(9,'Sneha Kapoor','sneha@gmail.com','Chandigarh'),
+(10,'Arjun Reddy','arjun@gmail.com','Hyderabad'),
+
+(11,'Karan Shah','karan@gmail.com','Surat'),
+(12,'Divya Nair','divya@gmail.com','Kochi'),
+(13,'Aditya Rao','aditya@gmail.com','Bangalore'),
+(14,'Meera Iyer','meera@gmail.com','Chennai'),
+(15,'Nikhil Joshi','nikhil@gmail.com','Pune'),
+(16,'Riya Agarwal','riya@gmail.com','Delhi'),
+(17,'Sanjay Mishra','sanjay@gmail.com','Lucknow'),
+(18,'Ananya Das','ananya@gmail.com','Kolkata'),
+(19,'Vivek Singh','vivek@gmail.com','Patna'),
+(20,'Simran Kaur','simran@gmail.com','Amritsar'),
+
+(21,'Manish Yadav','manish@gmail.com','Noida'),
+(22,'Deepak Sharma','deepak@gmail.com','Delhi'),
+(23,'Ritu Verma','ritu@gmail.com','Mumbai'),
+(24,'Suresh Patel','suresh@gmail.com','Ahmedabad'),
+(25,'Kavita Singh','kavita@gmail.com','Bhopal'),
+(26,'Harsh Jain','harsh@gmail.com','Indore'),
+(27,'Anil Kumar','anil@gmail.com','Patna'),
+(28,'Shweta Gupta','shweta@gmail.com','Delhi'),
+(29,'Varun Malhotra','varun@gmail.com','Chandigarh'),
+(30,'Komal Shah','komal@gmail.com','Surat'),
+
+(31,'Abhishek Tiwari','abhishek@gmail.com','Kanpur'),
+(32,'Pallavi Joshi','pallavi@gmail.com','Pune'),
+(33,'Tarun Mehta','tarun@gmail.com','Jaipur'),
+(34,'Nisha Kapoor','nisha@gmail.com','Delhi'),
+(35,'Gaurav Bansal','gaurav@gmail.com','Gurgaon'),
+(36,'Mohit Arora','mohit@gmail.com','Delhi'),
+(37,'Rekha Nair','rekha@gmail.com','Kochi'),
+(38,'Yash Patel','yash@gmail.com','Ahmedabad'),
+(39,'Tanya Khanna','tanya@gmail.com','Mumbai'),
+(40,'Raj Malhotra','raj@gmail.com','Delhi'),
+
+(41,'Sahil Verma','sahil@gmail.com','Noida'),
+(42,'Pankaj Singh','pankaj@gmail.com','Lucknow'),
+(43,'Rohini Iyer','rohini@gmail.com','Chennai'),
+(44,'Ajay Kumar','ajay@gmail.com','Patna'),
+(45,'Manju Sharma','manju@gmail.com','Delhi'),
+(46,'Rahul Das','rahul.d@gmail.com','Kolkata'),
+(47,'Naveen Reddy','naveen@gmail.com','Hyderabad'),
+(48,'Kriti Jain','kriti@gmail.com','Indore'),
+(49,'Aakash Gupta','aakash@gmail.com','Delhi'),
+(50,'Sonali Mehta','sonali@gmail.com','Mumbai');
+
+INSERT INTO Products VALUES
+(1,'Laptop','Electronics',60000),
+(2,'Smartphone','Electronics',25000),
+(3,'Headphones','Electronics',2000),
+(4,'Keyboard','Electronics',1500),
+(5,'Mouse','Electronics',800),
+(6,'Monitor','Electronics',12000),
+(7,'Tablet','Electronics',18000),
+(8,'Smart Watch','Electronics',5000),
+(9,'Speaker','Electronics',3000),
+(10,'Camera','Electronics',45000),
+
+(11,'T-Shirt','Clothing',700),
+(12,'Jeans','Clothing',1500),
+(13,'Jacket','Clothing',2500),
+(14,'Shoes','Footwear',3000),
+(15,'Sandals','Footwear',1200),
+(16,'Backpack','Accessories',900),
+(17,'Sunglasses','Accessories',1500),
+(18,'Wallet','Accessories',700),
+(19,'Belt','Accessories',500),
+(20,'Cap','Accessories',400),
+
+(21,'Notebook','Stationery',100),
+(22,'Pen','Stationery',50),
+(23,'Pencil','Stationery',20),
+(24,'Marker','Stationery',80),
+(25,'Eraser','Stationery',10),
+(26,'Sharpener','Stationery',15),
+(27,'Desk Lamp','Home',1200),
+(28,'Chair','Furniture',3500),
+(29,'Table','Furniture',5500),
+(30,'Sofa','Furniture',15000),
+
+(31,'Bed Sheet','Home',2000),
+(32,'Pillow','Home',800),
+(33,'Blanket','Home',2500),
+(34,'Curtains','Home',1800),
+(35,'Wall Clock','Home',900),
+(36,'Fan','Appliances',3000),
+(37,'Mixer','Appliances',4000),
+(38,'Iron','Appliances',2000),
+(39,'Toaster','Appliances',1500),
+(40,'Microwave','Appliances',9000),
+
+(41,'Water Bottle','Home',500),
+(42,'Lunch Box','Home',600),
+(43,'Gym Bag','Accessories',1200),
+(44,'Yoga Mat','Fitness',1500),
+(45,'Dumbbells','Fitness',2000),
+(46,'Football','Sports',1200),
+(47,'Cricket Bat','Sports',3000),
+(48,'Badminton Racket','Sports',1500),
+(49,'Tennis Ball','Sports',300),
+(50,'Skipping Rope','Fitness',400);
+
+INSERT INTO Orders VALUES
+(1,1,'2024-01-01'),
+(2,2,'2024-01-02'),
+(3,3,'2024-01-03'),
+(4,4,'2024-01-04'),
+(5,5,'2024-01-05'),
+(6,6,'2024-01-06'),
+(7,7,'2024-01-07'),
+(8,8,'2024-01-08'),
+(9,9,'2024-01-09'),
+(10,10,'2024-01-10'),
+
+(11,11,'2024-01-11'),
+(12,12,'2024-01-12'),
+(13,13,'2024-01-13'),
+(14,14,'2024-01-14'),
+(15,15,'2024-01-15'),
+(16,16,'2024-01-16'),
+(17,17,'2024-01-17'),
+(18,18,'2024-01-18'),
+(19,19,'2024-01-19'),
+(20,20,'2024-01-20'),
+
+(21,21,'2024-01-21'),
+(22,22,'2024-01-22'),
+(23,23,'2024-01-23'),
+(24,24,'2024-01-24'),
+(25,25,'2024-01-25'),
+(26,26,'2024-01-26'),
+(27,27,'2024-01-27'),
+(28,28,'2024-01-28'),
+(29,29,'2024-01-29'),
+(30,30,'2024-01-30'),
+
+(31,31,'2024-02-01'),
+(32,32,'2024-02-02'),
+(33,33,'2024-02-03'),
+(34,34,'2024-02-04'),
+(35,35,'2024-02-05'),
+(36,36,'2024-02-06'),
+(37,37,'2024-02-07'),
+(38,38,'2024-02-08'),
+(39,39,'2024-02-09'),
+(40,40,'2024-02-10'),
+
+(41,41,'2024-02-11'),
+(42,42,'2024-02-12'),
+(43,43,'2024-02-13'),
+(44,44,'2024-02-14'),
+(45,45,'2024-02-15'),
+(46,46,'2024-02-16'),
+(47,47,'2024-02-17'),
+(48,48,'2024-02-18'),
+(49,49,'2024-02-19'),
+(50,50,'2024-02-20');
+
+INSERT INTO Order_Items VALUES
+(1,1,2,1),
+(2,2,5,2),
+(3,3,1,1),
+(4,4,10,1),
+(5,5,7,2),
+(6,6,12,1),
+(7,7,14,1),
+(8,8,3,2),
+(9,9,6,1),
+(10,10,9,1),
+
+(11,11,11,2),
+(12,12,13,1),
+(13,13,15,1),
+(14,14,16,2),
+(15,15,17,1),
+(16,16,18,1),
+(17,17,19,2),
+(18,18,20,1),
+(19,19,21,3),
+(20,20,22,5),
+
+(21,21,23,4),
+(22,22,24,2),
+(23,23,25,3),
+(24,24,26,1),
+(25,25,27,1),
+(26,26,28,1),
+(27,27,29,1),
+(28,28,30,1),
+(29,29,31,2),
+(30,30,32,2),
+
+(31,31,33,1),
+(32,32,34,1),
+(33,33,35,2),
+(34,34,36,1),
+(35,35,37,1),
+(36,36,38,2),
+(37,37,39,1),
+(38,38,40,1),
+(39,39,41,3),
+(40,40,42,2),
+
+(41,41,43,1),
+(42,42,44,1),
+(43,43,45,2),
+(44,44,46,1),
+(45,45,47,1),
+(46,46,48,2),
+(47,47,49,4),
+(48,48,50,3),
+(49,49,8,1),
+(50,50,4,2);
+ select* from customers;
+ select* from order_items;
+ select* from orders;
+ select* from products;
+ -- ----------------------------------------------------------------------
+  -- 📌 E-Commerce SQL Project Questions (Level 01 → Level 10)
+  
+  -- Level 01
+ 
+ -- Display all customers from the Customers table.
+ select* from customers;
+ 
+ -- Show all products with their product name and price.
+ select product_name, price
+ from products;
+ 
+ -- List all orders with order_id and order_date.
+ 
+ select * from orders;
+ select order_id, order_date
+ from orders;
+ 
+  -- display all products that belong to the Electronics category.
+  select* from products
+  where category = "electronics";
+  
+   -- Level 02 – Filtering Data
+   -- Find customers who live in Delhi.
+   
+   select* from customers
+   where city = "Delhi";
+   
+-- Show products with price greater than 5000
+ select* from products
+ where price > 5000;
+ 
+ -- Display orders placed after 2024-01-15
+ select* from orders
+ where order_date > 2024-01-15;
+ 
+ -- Find products with price between 1000 and 5000.
+ 
+select* from products
+where price between 1000 and 5000;
+
+-- -- Level 03 – Sorting & Limiting
+ -- 9. List all products sorted by price (highest to lowest)
+ 
+ select* from products
+ order by price desc;
+ 
+  -- 10. Display the top 5 most expensive products.
+ select* from products
+ order by price desc
+ limit 5;
+ 
+ -- 11. Show the latest 10 orders based on order_date.
+ 
+ select* from orders
+ order by order_date desc
+ limit 10;
+ 
+ -- Level 04 – Aggregation
+-- 12. Find the total number of customers.
+
+select count(*) as num_cust
+from customers;
+
+-- 13. Calculate the average product price.
+select round(avg(price),0) as prd_price
+from products;
+
+-- 14. Find the maximum and minimum product price.
+
+select  round(max(price),0), round(min(price),0)
+from products;
+
+
+
+-- 15. Count the number of orders placed.
+select count(order_id)
+from orders;
+
+-- Level 05 – GROUP BY
+-- 16. Count the number of products in each category.
+select count(*) as total_prd, category
+from products
+group by 2;
+
+-- 17. Calculate the total quantity ordered per product.
+select product_id, sum(quantity) as total_quantity 
+from order_items 
+group by 1;
+
+-- 18. Find how many orders each customer placed.
+
+select customer_id, count(order_id)
+from  orders
+group by 1;
+
+-- Level 06 – JOIN (Relational Queries)
+-- 19. Display customer name with their orders.
+select customers.customer_name, orders.customer_id from customers
+join orders on
+customers.customer_id = orders.customer_id;
+
+
+
+-- 20. Show order_id with product names and quantity.
+select order_items.order_id, products.product_name, order_items.quantity
+from order_items
+join products on 
+order_items.product_id = products.product_id;
+
+
+-- 21. Display customer name, order date, and product purchased.
+select customers.customer_name, orders.order_date, products.product_name
+from customers
+join orders on
+customers.customer_id = orders.customer_id
+join order_items on
+orders.order_id = order_items.order_id
+join products on
+order_items.product_id = products.product_id;
+
+-- 22. List all products that have never been ordered.
+select p.product_id, product_name
+from products p 
+left join order_items oi on
+p.product_id = oi.product_id
+where oi.product_id is null;
+
+--  Level 07 – Revenue Analysis
+-- 23. Calculate total revenue for each product
+-- (price × quantity).
+
+select oi.order_id, oi.product_id, p.product_id, oi.quantity, p.price,
+round((p.price*oi.quantity),0) as Total_Revenue
+from order_items oi
+join products p
+on p.product_id = oi.product_id
+order by 1;
+
+-- 24. Find the top 5 revenue generating products.
+select oi.order_id, oi.product_id, p.product_id, oi.quantity, p.price,
+round(( p.price * oi.quantity),0) Top_5_Revenue
+from order_items oi
+inner join products p on
+oi.product_id = p.product_id
+order by 6 desc
+limit 5;
+
+-- 25. Calculate the total sales for each category.
+SELECT category, sum(price) Toatal_Sales
+from products
+group by 1;
+
+
+--  Level 08 – Customer Insights
+-- 26. Find the customer who placed the most orders.
+select sum(order_id) Most_orderd_customer, c.customer_name 
+from  customers c
+join orders o on
+c.customer_id = o.customer_id
+group by 2
+order by 1 desc
+limit 1;
+
+select sum(order_id) Most_orderd_customer, c.customer_name 
+from  customers c
+join orders o on
+c.customer_id = o.customer_id
+group by 2
+order by 1 desc
+limit 1 offset 4;
+
+-- 27. Find the top 5 customers based on purchase quantity.
+select sum(quantity), c.customer_name 
+from customers c
+join orders o on
+c.customer_id = o.customer_id
+join order_items oi on
+oi.order_id = o.order_id
+group by 2
+order by 1 desc
+limit 5;
+
+-- 28. Calculate total spending for each customer
+select c.customer_name, round(sum(p.price*oi.quantity),0) Total_Spending
+from customers c
+join orders o on
+c.customer_id = o.customer_id
+join order_items oi on
+o.order_id = oi.order_id
+join products p on 
+oi.product_id = p.product_id
+group by 1
+order by 2 desc;
+
+
